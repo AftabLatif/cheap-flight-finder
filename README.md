@@ -49,6 +49,6 @@ Only compare tickets after these charges are included. A low headline fare can b
 - The final total, including all charges, is the price you agreed to pay.
 - You received a booking reference and can view the booking on the airline's official site.
 
-## SA Travel
+## SA Travel & Visa Consultancy
 
-For travel help and updates, visit [SA Travel](https://aftablatif.cv).
+For travel help and updates, visit [SA Travel & Visa Consultancy](https://aftablatif.cv).
