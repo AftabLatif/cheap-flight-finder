@@ -1,29 +1,75 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cheap Flight Finder | SA Travel &amp; Visa Consultancy</title>
-<meta name="description" content="Compare cheap flights on Google Flights, Skyscanner and Trip.com in one tap. Free tool by SA Travel &amp; Visa Consultancy.">
+<title>Cheap Flight Finder — Compare Kayak, Google Flights, Skyscanner &amp; More | SA Travel &amp; Visa Consultancy</title>
+<meta name="description" content="Compare cheap flights on Kayak, Google Flights, Skyscanner, Momondo, Kiwi.com, Wego, Sastaticket.pk, Bookme.pk and Trip.com in one tap. Free tool by SA Travel &amp; Visa Consultancy.">
 <link rel="canonical" href="https://aftablatif.github.io/cheap-flight-finder/">
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#0b2e25;color:#14312a}header{background:#0b2e25;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;flex-wrap:wrap}header a{color:#f3d27a;text-decoration:none;font-weight:600}main{max-width:700px;margin:auto;padding:18px 14px 40px}h1{color:#fff}.sub{color:#cfe6dc}.card{background:#fff;border-radius:16px;padding:20px;margin:14px 0}label{display:block;font-weight:600;margin:14px 0 6px}input,select{width:100%;padding:12px;border:1px solid #b9cdc4;border-radius:10px;font-size:16px;box-sizing:border-box}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}.btn{display:inline-block;background:#0b2e25;color:#f3d27a;padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none;margin:8px 6px 0 0}.muted{color:#5a6f66;font-size:14px}footer{color:#cfe6dc;text-align:center;padding:18px}footer a{color:#f3d27a}</style></head>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#0b2e25;color:#14312a}header{background:#0b2e25;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}header a{color:#f3d27a;text-decoration:none;font-weight:600}main{max-width:760px;margin:auto;padding:18px 14px 40px}h1{color:#fff;margin-bottom:6px}.sub{color:#cfe6dc}.card{background:#fff;border-radius:16px;padding:20px;margin:14px 0}label{display:block;font-weight:600;margin:14px 0 6px}input,select{width:100%;padding:12px;border:1px solid #b9cdc4;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}.btn{display:inline-block;background:#0b2e25;color:#f3d27a;padding:12px 16px;border-radius:10px;font-weight:700;text-decoration:none;margin:8px 6px 0 0;border:0;font-size:16px;cursor:pointer}.btn.alt{background:#e8f2ed;color:#0b2e25;border:1px solid #0b2e25}.btn.all{display:block;width:100%;text-align:center;background:#c9971c;color:#fff;font-size:18px;padding:15px}.muted{color:#5a6f66;font-size:14px;line-height:1.55}footer{color:#cfe6dc;text-align:center;padding:18px}footer a{color:#f3d27a}h2{margin:22px 0 4px;font-size:19px}.swap{display:block;margin:10px auto 0;background:none;border:1px solid #b9cdc4;border-radius:20px;padding:6px 16px;cursor:pointer;font-size:15px}</style></head>
 <body><header><b>SA Travel &amp; Visa Consultancy</b><a href="https://wa.me/923218084550">WhatsApp: 0321 8084550</a></header>
-<main><h1>Cheap Flight Finder</h1><p class="sub">Enter your route and dates, then compare live prices on three flight sites.</p>
+<main><h1>Cheap Flight Finder</h1><p class="sub">Enter your route and dates once, then compare the same flight on all the big search sites. No single site is always cheapest — check them all and take the lowest total price.</p>
 <div class="card">
-<div class="row"><div><label for="from">From (city or airport code)</label><input id="from" value="Lahore"></div>
-<div><label for="to">To (city or airport code)</label><input id="to" value="Jeddah"></div></div>
+<div class="row"><div><label for="from">From</label><select id="from"></select></div>
+<div><label for="to">To</label><select id="to"></select></div></div>
+<button class="swap" id="swap" type="button">&#8646; Swap cities</button>
+<div class="row"><div><label for="fromCode">Or type airport code (From)</label><input id="fromCode" placeholder="e.g. LHE" maxlength="4" style="text-transform:uppercase"></div>
+<div><label for="toCode">Or type airport code (To)</label><input id="toCode" placeholder="e.g. JED" maxlength="4" style="text-transform:uppercase"></div></div>
 <div class="row"><div><label for="dep">Departure date</label><input type="date" id="dep"></div>
-<div><label for="ret">Return date (optional)</label><input type="date" id="ret"></div></div>
-<label for="pax">Passengers</label><select id="pax"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+<div><label for="ret">Return date (leave empty for one-way)</label><input type="date" id="ret"></div></div>
+<div class="row"><div><label for="pax">Passengers (adults)</label><select id="pax"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div>
+<div><label for="cabin">Cabin class</label><select id="cabin"><option value="economy" selected>Economy</option><option value="premium">Premium Economy</option><option value="business">Business</option><option value="first">First</option></select></div></div>
+
+<h2>Compare prices</h2>
+<p class="muted" id="summary"></p>
+<button class="btn all" id="all" type="button">Search All Sites</button>
+<p class="muted">Search All opens every site below in a new tab. If your browser blocks pop-ups, allow pop-ups for this page, or tap each site one by one.</p>
 <div id="links"></div>
-<p class="muted">Prices are live on the search sites and change quickly. This tool does not sell tickets — for booking help, talk to our team on WhatsApp.</p></div></main>
-<footer>Free tool by <a href="https://aftablatif.cv">SA Travel &amp; Visa Consultancy</a></footer>
+<p class="muted"><b>Please note:</b> Prices are live on the search sites and change quickly. This tool does not sell tickets and shows no fares of its own — compare the final total (with baggage and fees) on each site and book the cheapest. Kayak, Google Flights, Skyscanner, Momondo and Kiwi.com open with your dates filled in. Wego, Sastaticket.pk, Bookme.pk and Trip.com open the route page, so select your dates there. For booking help, talk to our team on WhatsApp.</p></div></main>
+<footer>Free tool by <a href="https://aftablatif.cv">SA Travel &amp; Visa Consultancy</a> &middot; <a href="https://wa.me/923218084550">WhatsApp: 0321 8084550</a></footer>
 <script>
+// code, city, kiwi slug (null = Kiwi button hidden for that city)
+var AIRPORTS=[
+["LHE","Lahore","lahore-pakistan"],["KHI","Karachi","karachi-pakistan"],["ISB","Islamabad","islamabad-pakistan"],
+["PEW","Peshawar","peshawar-pakistan"],["UET","Quetta",null],["MUX","Multan",null],["LYP","Faisalabad",null],["SKT","Sialkot",null],
+["DXB","Dubai","dubai-united-arab-emirates"],["SHJ","Sharjah",null],["AUH","Abu Dhabi","abu-dhabi-united-arab-emirates"],
+["JED","Jeddah","jeddah-saudi-arabia"],["MED","Madinah","medina-saudi-arabia"],["RUH","Riyadh","riyadh-saudi-arabia"],["DMM","Dammam","dammam-saudi-arabia"],
+["DOH","Doha","doha-qatar"],["MCT","Muscat","muscat-oman"],["KWI","Kuwait","kuwait-city-kuwait"],["BAH","Bahrain",null],
+["IST","Istanbul","istanbul-turkey"],["LHR","London","london-united-kingdom"],["MAN","Manchester",null],["YYZ","Toronto",null],
+["KUL","Kuala Lumpur","kuala-lumpur-malaysia"],["BKK","Bangkok","bangkok-thailand"],["SIN","Singapore","singapore-singapore"]
+];
 var $=function(id){return document.getElementById(id)};
-var t=new Date();t.setDate(t.getDate()+30);$('dep').value=t.toISOString().slice(0,10);
-function go(){var f=$('from').value.trim(),to=$('to').value.trim(),d=$('dep').value,r=$('ret').value,p=$('pax').value;
-if(!f||!to||!d){$('links').innerHTML='';return}
-var g='Flights from '+f+' to '+to+' on '+d+(r?' returning '+r:'')+' '+p+' passengers';
-$('links').innerHTML=
-'<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/travel/flights?q='+encodeURIComponent(g)+'">Google Flights</a>'+
-'<a class="btn" target="_blank" rel="noopener" href="https://www.skyscanner.net/transport/flights/'+encodeURIComponent(f.toLowerCase())+'/'+encodeURIComponent(to.toLowerCase())+'/">Skyscanner</a>'+
-'<a class="btn" target="_blank" rel="noopener" href="https://www.trip.com/flights/">Trip.com</a>'}
-['from','to','dep','ret','pax'].forEach(function(id){$(id).addEventListener('input',go);$(id).addEventListener('change',go)});go();
+function fill(sel,def){AIRPORTS.forEach(function(a){var o=document.createElement("option");o.value=a[0];o.textContent=a[1]+" ("+a[0]+")";if(a[0]===def)o.selected=true;sel.appendChild(o)})}
+fill($("from"),"LHE");fill($("to"),"JED");
+var t=new Date();t.setDate(t.getDate()+30);$("dep").value=t.toISOString().slice(0,10);
+var r=new Date();r.setDate(r.getDate()+39);$("ret").value=r.toISOString().slice(0,10);
+function info(code){for(var i=0;i<AIRPORTS.length;i++)if(AIRPORTS[i][0]===code)return AIRPORTS[i];return null}
+function pick(selId,codeId){var c=$(codeId).value.trim().toUpperCase();if(/^[A-Z]{3,4}$/.test(c))return c;return $(selId).value}
+function slug(code){var a=info(code);return a?a[1].toLowerCase().replace(/ /g,"-"):null}
+function yymmdd(d){return d.slice(2,4)+d.slice(5,7)+d.slice(8,10)}
+var current=[];
+function build(){
+ var F=pick("from","fromCode"),T=pick("to","toCode"),d=$("dep").value,rt=$("ret").value,p=$("pax").value,cab=$("cabin").value;
+ if(!F||!T||!d||F===T){$("links").innerHTML="";$("summary").textContent="Pick two different airports and a departure date.";current=[];return}
+ var fi=info(F),ti=info(T),fname=fi?fi[1]:F,tname=ti?ti[1]:T;
+ $("summary").textContent=fname+" ("+F+") to "+tname+" ("+T+"), departing "+d+(rt?", returning "+rt:", one-way")+", "+p+" adult(s), "+$("cabin").selectedOptions[0].text+".";
+ var skyCab={economy:"economy",premium:"premiumeconomy",business:"business",first:"first"}[cab];
+ var g="Flights from "+F+" to "+T+" on "+d+(rt?" returning "+rt:"")+" "+p+" passengers "+cab+" class";
+ var sites=[
+  ["Kayak","https://www.kayak.com/flights/"+F+"-"+T+"/"+d+(rt?"/"+rt:"")+"?adults="+p+"&cabin="+cab],
+  ["Google Flights","https://www.google.com/travel/flights?q="+encodeURIComponent(g)],
+  ["Skyscanner","https://www.skyscanner.net/transport/flights/"+F.toLowerCase()+"/"+T.toLowerCase()+"/"+yymmdd(d)+"/"+(rt?yymmdd(rt)+"/":"")+"?adultsv2="+p+"&cabinclass="+skyCab+"&rtn="+(rt?"1":"0")],
+  ["Momondo","https://www.momondo.com/flight-search/"+F+"-"+T+"/"+d+(rt?"/"+rt:"")+"?adults="+p]
+ ];
+ if(fi&&ti&&fi[2]&&ti[2])sites.push(["Kiwi.com","https://www.kiwi.com/en/search/results/"+fi[2]+"/"+ti[2]+"/"+d+(rt?"/"+rt:"")+"/"]);
+ sites.push(["Wego","https://www.wego.pk/flights/"+F.toLowerCase()+"/"+T.toLowerCase()]);
+ if(slug(F)&&slug(T)){
+  sites.push(["Sastaticket.pk","https://www.sastaticket.pk/flights/cheap-flights-from-"+slug(F)+"-to-"+slug(T)]);
+  sites.push(["Bookme.pk","https://bookme.pk/"+slug(F)+"-to-"+slug(T)+"-flights"]);
+  sites.push(["Trip.com","https://www.trip.com/flights/"+slug(F)+"-to-"+slug(T)+"/tickets-"+F.toLowerCase()+"-"+T.toLowerCase()+"/"]);
+ }
+ current=sites;
+ $("links").innerHTML=sites.map(function(s){return '<a class="btn alt" target="_blank" rel="noopener" href="'+s[1]+'">'+s[0]+'</a>'}).join("");
+}
+$("all").addEventListener("click",function(){current.forEach(function(s){window.open(s[1],"_blank","noopener")})});
+$("swap").addEventListener("click",function(){var a=$("from").value;$("from").value=$("to").value;$("to").value=a;var b=$("fromCode").value;$("fromCode").value=$("toCode").value;$("toCode").value=b;build()});
+["from","to","fromCode","toCode","dep","ret","pax","cabin"].forEach(function(id){$(id).addEventListener("input",build);$(id).addEventListener("change",build)});
+build();
 </script></body></html>
